@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="input">
+    <button id="btn">提交</button>
+    <div>直接在输入框输入&lt;script>alert('XSS攻击成功!')&lt;/script&gt;现代浏览器会直接阻止这种脚本攻击</div>
+    <div>输入&lt;img src="x" onerror="alert('XSS通过图片标签执行!')"&gt;进行XSS攻击</div>
+    <div id="commentContainer">
+        <h1>评论区</h1>
+    </div>
+    <script>
+        const input = document.getElementById('input')
+        const btn = document.getElementById('btn')
+        const commentContainer = document.getElementById('commentContainer')
+        // 主要实现是将用户在输入框中输入的内容直接放入html中,对于script放入的话会直接执行js
+        btn.addEventListener('click', () => {
+            commentContainer.innerHTML += `<div>用户评论：${input.value}</div>`
+            input.value = ''
+        })
+    </script>
+</body>
+
+</html>
